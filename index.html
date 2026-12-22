@@ -21,14 +21,14 @@ section{padding-block:2.8rem}#framework{max-width:1060px;padding-block:3rem}#fra
 figcaption{font-size:16px}h3{font-size:18px}
 @media(max-width:760px){.grid{max-width:460px;margin:auto}header{padding:2rem 1rem}#framework{padding-block:2rem}}
 nav,.chapters{flex-wrap:wrap}#master{max-width:800px;aspect-ratio:16/9;margin:auto}.chapters{display:flex;gap:6px 16px;justify-content:center;margin:18px auto 0}.chapters button{background:none;border:0;color:#1958a0;font-weight:600;font-family:inherit;font-size:15px;cursor:pointer;padding:6px}.chapters button:hover{text-decoration:underline}.intro{text-align:center;margin:0 auto 28px;font-size:16px}.pairs video{aspect-ratio:884/500}.labels{display:flex;justify-content:space-around;color:#475569;font-size:14px;margin-bottom:6px}.pairs h3{margin-bottom:4px}.details video{aspect-ratio:5/4;object-fit:contain}
-</style></head>
+#profiles .filters,.plots{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px 0}.filters label{font-weight:600}.filters select{font:inherit;color:#173659;background:white;border:1px solid #bbc9dc;padding:7px;border-radius:7px;margin-left:8px}.plots div{flex:1 1 380px;min-width:0}.plots canvas{width:100%;display:block;background:white;border-radius:12px}#profiles small{color:#475569}#profiles #stats{margin-bottom:4px}</style></head>
 <body id="top"><header><h1>Learning-Based Adaptive Control of a Bilateral Knee Exoskeleton Under Varying Muscle-Strength Conditions</h1>
 <nav>
 <a href="paper.pdf" target="_blank"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M8 12h8M8 16h6"/></svg>Paper (Draft)</a>
 <a href="#experiments">Experiments</a>
 <a href="#framework"><svg viewBox="0 0 24 24"><path d="M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z"/></svg>Framework</a>
 <a href="#simulation"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Simulation</a>
-</nav></header>
+<a href="#profiles">Profiles</a></nav></header>
 <main><section id="experiments" style="padding-top:0"><div class="group"><h2>Walking Experiments</h2>
 <video id="master" controls playsinline preload="none" poster="media/experiment.jpg" src="media/experiment.mp4" aria-label="Full treadmill experiment, 2 minutes 2 seconds"></video>
 <div class="chapters" aria-label="Video chapters"><button type="button" data-time="13">0:13 &nbsp;Hardware</button><button type="button" data-time="35">0:35 &nbsp;Gait &amp; Pressure</button><button type="button" data-time="77">1:17 &nbsp;Torque</button><button type="button" data-time="92">1:32 &nbsp;sEMG</button><button type="button" data-time="109">1:49 &nbsp;Load Asymmetry</button></div></div></section>
@@ -41,6 +41,15 @@ nav,.chapters{flex-wrap:wrap}#master{max-width:800px;aspect-ratio:16/9;margin:au
 <section class="light"><div class="group"><h2>Hardware in Motion</h2><div class="grid details"><div><h3>Knee Actuator</h3><video aria-label="Knee Actuator" controls muted loop playsinline preload="none" poster="media/knee.jpg" src="media/knee.mp4"></video></div><div><h3>Foot Contact</h3><video aria-label="Foot Contact" controls muted loop playsinline preload="none" poster="media/foot.jpg" src="media/foot.mp4"></video></div><div><h3>Rear View</h3><video aria-label="Rear View" controls muted loop playsinline preload="none" poster="media/rear.jpg" src="media/rear.mp4"></video></div></div></div></section>
 <figure id="simulation"><h2>Simulation</h2><video id="overview" controls muted loop playsinline preload="metadata" poster="media/mild_013_1.5.jpg" src="media/overview.mp4" aria-label="Overview of nine simulated walking trials"></video>
 <figcaption>Walking with zero torque, a speed-specific teacher, and a shared student policy.</figcaption></figure>
+<section id="profiles" class="light"><div class="group">
+<h2>Simulated Muscle Weakness</h2>
+<p class="intro">Explore individual simulation trials with different muscle strength patterns. These profiles represent selected effects of weakness, not patient recordings or clinical predictions.</p>
+<div class="filters"><label>Strength profile<select id="profile"><option value="stroke_like">Stroke-like</option><option value="knee_oa_like">Knee osteoarthritis-like</option><option value="sarcopenia_like">Sarcopenia-like</option><option value="healthy">Reference</option></select></label>
+<label>Target speed<select id="target"><option>1.5</option><option>2.16</option><option>2.5</option></select> km/h</label>
+<label>Controller<select id="policy"><option value="2">Shared student</option><option value="1">Teacher</option><option value="0">Zero torque</option></select></label></div>
+<div class="plots"><div><h3>Forward displacement (m)</h3><canvas id="distance"></canvas></div><div><h3>Applied knee torque (N·m)</h3><canvas id="torques"></canvas></div></div>
+<p class="intro" id="stats" aria-live="polite"></p><small>Time in seconds. Each line ends at the last recorded sample. Overlapping curves may appear as a single line.</small>
+</div></section><script src="profiles.js" defer></script>
 <section><div class="group"><h2>Left-Leg Weakness</h2><div class="grid"><div><h3>1.5 km/h</h3><video aria-label="Left-Leg Weakness, 1.5 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_1.5.jpg" src="media/mild_013_1.5.mp4"></video></div>
 <div><h3>2.16 km/h</h3><video aria-label="Left-Leg Weakness, 2.16 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_2.16.jpg" src="media/mild_013_2.16.mp4"></video></div>
 <div><h3>2.5 km/h</h3><video aria-label="Left-Leg Weakness, 2.5 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_2.5.jpg" src="media/mild_013_2.5.mp4"></video></div>
