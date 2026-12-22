@@ -13,70 +13,140 @@ video,img{width:100%;display:block}video{background:#142438;aspect-ratio:1584/10
 article{padding:0 20px}section{padding:3.5rem 1.5rem}.light,footer{background:#f8fafc}h2{font-size:2rem;line-height:1.25;letter-spacing:-.025em;margin:0 0 2rem;padding-bottom:1rem;position:relative;text-wrap:balance}h2:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:3px;border-radius:4px;background:#2563eb}
 p{font-size:18px;line-height:1.8;max-width:800px;margin:auto;text-align:left;color:#475569}#framework{padding-top:4rem}#framework img{max-width:900px;margin:auto}.group{max-width:1344px;margin:auto}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}h3{margin:0 0 1rem;font-size:20px;font-weight:600}.wide video{aspect-ratio:16/9}footer{padding:3rem 1.5rem;color:#64748b;font-size:14px}a{color:#2563eb}.top{display:none;position:fixed;right:20px;bottom:20px;background:#2563eb;color:white;border-radius:50%;width:44px;height:44px;text-decoration:none;font-size:25px;line-height:42px}
 @media(max-width:760px){header{padding:3rem 1rem 2rem}nav{gap:7px}nav a{padding:8px 12px;font-size:14px}section{padding:2.4rem 1rem}figure{padding:0 12px 2.5rem}.grid{grid-template-columns:1fr;gap:28px}h2{font-size:1.6rem}p,figcaption{font-size:16px}article{padding:0}h3{font-size:18px}#framework{padding-top:2.5rem}}
-#simulation{padding-top:2.8rem;max-width:720px;padding-bottom:2.75rem}
 header{padding-top:3.6rem;padding-bottom:2.5rem}
 h1{font-size:clamp(1.85rem,3.5vw,2.7rem)}
-.group{max-width:1056px}.speed{margin-top:10px;color:#64748b}
+.group{max-width:1056px}
 section{padding-block:2.8rem}#framework{max-width:1060px;padding-block:3rem}#framework img{max-width:100%}
 figcaption{font-size:16px}h3{font-size:18px}
 @media(max-width:760px){.grid{max-width:460px;margin:auto}header{padding:2rem 1rem}#framework{padding-block:2rem}}
-nav,.chapters{flex-wrap:wrap}#master{max-width:800px;aspect-ratio:16/9;margin:auto}.chapters{display:flex;gap:6px 16px;justify-content:center;margin:18px auto 0}.chapters button{background:none;border:0;color:#1958a0;font-weight:600;font-family:inherit;font-size:15px;cursor:pointer;padding:6px}.chapters button:hover{text-decoration:underline}.intro{text-align:center;margin:0 auto 28px;font-size:16px}.pairs video{aspect-ratio:884/500}.labels{display:flex;justify-content:space-around;color:#475569;font-size:14px;margin-bottom:6px}.pairs h3{margin-bottom:4px}.details video{aspect-ratio:5/4;object-fit:contain}
-.condition{margin:34px 0}.condition h3{font-size:23px;margin-bottom:16px}.condition h4{font-size:18px;margin:0 0 10px}.condition .intro{font-size:16px;margin-bottom:18px}</style></head>
+#master{max-width:800px;aspect-ratio:16/9;margin:auto}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;max-width:680px;margin:18px auto 0}
+.chapters button{background:none;border:0;color:#1958a0;font-family:inherit;font-weight:600;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;cursor:pointer;padding:6px 2px}
+.chapters button:hover{text-decoration:underline}
+@media(max-width:660px){.chapters{grid-template-columns:repeat(2,1fr);max-width:360px;gap:4px 8px}.chapters button{font-size:14px}}
+.intro{text-align:center;margin:0 auto 28px;font-size:16px}.pairs video{aspect-ratio:884/500}.labels{display:flex;justify-content:space-around;color:#475569;font-size:14px;margin-bottom:6px}.pairs h3{margin-bottom:4px}.details video{aspect-ratio:5/4;object-fit:contain}
+
+.condition{margin-top:32px}
+.condition + .condition{margin-top:40px;border-top:1px solid #dce4ee;padding-top:32px}
+.condition h3{font-size:23px;line-height:1.3;margin-bottom:16px;text-wrap:balance}
+#profiles h3{margin-bottom:6px}
+#simulation .intro{line-height:1.55;text-wrap:pretty;margin-bottom:20px}
+.speed{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.speed span{padding:2px 10px;border-radius:20px;font-size:14px;line-height:1.5;font-weight:600;color:#09633f;background:#dcfce7}
+.speed.fail,.speed.fail span{color:#b91c1c}
+.speed.fail span{background:#fee2e2}
+.wide h3{margin-bottom:6px}
+@media(min-width:761px) and (max-width:960px){#distance .wide{grid-template-columns:1fr;max-width:540px;margin:auto;gap:28px}}
+@media(max-width:760px){.condition h3{font-size:21px}.condition + .condition{padding-top:26px;margin-top:32px}}
+</style></head>
 <body id="top"><header><h1>Learning-Based Adaptive Control of a Bilateral Knee Exoskeleton Under Varying Muscle-Strength Conditions</h1>
 <nav>
-<a href="paper.pdf" target="_blank"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M8 12h8M8 16h6"/></svg>Paper (Draft)</a>
 <a href="#experiments">Experiments</a>
+<a href="#abstract">Abstract</a>
 <a href="#framework"><svg viewBox="0 0 24 24"><path d="M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z"/></svg>Framework</a>
 <a href="#simulation"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Simulation</a>
-<a href="#profiles">Disease-Inspired</a></nav></header>
-<main><section id="experiments" style="padding-top:0"><div class="group"><h2>Walking Experiments</h2>
-<video id="master" controls playsinline preload="none" poster="media/experiment.jpg" src="media/experiment.mp4" aria-label="Full treadmill experiment, 2 minutes 2 seconds"></video>
-<div class="chapters" aria-label="Video chapters"><button type="button" data-time="13">0:13 &nbsp;Hardware</button><button type="button" data-time="35">0:35 &nbsp;Gait &amp; Pressure</button><button type="button" data-time="77">1:17 &nbsp;Torque</button><button type="button" data-time="92">1:32 &nbsp;sEMG</button><button type="button" data-time="109">1:49 &nbsp;Load Asymmetry</button></div></div></section>
-<section class="light"><article><h2>Abstract</h2><p>Variations in lower-limb muscle strength among individuals and between limbs complicate adaptive exoskeleton assistance. This study proposes a teacher–student reinforcement learning (RL) framework for exoskeleton control that generalizes across diverse muscle strength conditions without explicit muscle strength measurements during deployment. We first combine muscle-recruitment optimization with residual RL to simulate walking under varying muscle strength conditions without retraining the human motor-control policy. We then couple the musculoskeletal model with an exoskeleton and randomize the maximum isometric forces of selected muscles to simulate bilateral, unilateral, and selective muscle weakness. A teacher policy trained with privileged simulation states is distilled into a student policy that generates bilateral assistive torques using only onboard sensor observations. We evaluate the policy’s robustness and generalizability across muscle strength profiles in simulation and validate its effectiveness in five healthy adults wearing a bilateral knee exoskeleton at four treadmill speeds.</p></article></section>
+</nav></header>
+<main>
+<section id="experiments" style="padding-top:0"><div class="group"><h2>Walking Experiments</h2>
+<video id="master" controls playsinline preload="none" poster="media/experiment.jpg" src="media/experiment.mp4" aria-label="Knee exoskeleton setup and walking comparisons at four speeds, 1 minute 53 seconds"></video>
+<div class="chapters" role="group" aria-label="Video chapters">
+<button type="button" data-time="7">0:07 &nbsp;Framework</button>
+<button type="button" data-time="32">0:32 &nbsp;Hardware</button>
+<button type="button" data-time="39">0:39 &nbsp;Sensors</button>
+<button type="button" data-time="47">0:47 &nbsp;Lab Setup</button>
+<button type="button" data-time="64">1:04 &nbsp;1.5 km/h</button>
+<button type="button" data-time="78">1:18 &nbsp;2.1 km/h</button>
+<button type="button" data-time="90">1:30 &nbsp;2.5 km/h</button>
+<button type="button" data-time="102">1:42 &nbsp;4.0 km/h</button>
+</div></div></section>
+
+<section id="abstract" class="light"><article><h2>Abstract</h2><p>Variations in lower-limb muscle strength among individuals and between limbs complicate adaptive exoskeleton assistance. This study proposes a teacher–student reinforcement learning (RL) framework for exoskeleton control that generalizes across diverse muscle strength conditions without explicit muscle strength measurements during deployment. We first combine muscle-recruitment optimization with residual RL to simulate walking under varying muscle strength conditions without retraining the human motor-control policy. We then couple the musculoskeletal model with an exoskeleton and randomize the maximum isometric forces of selected muscles to simulate bilateral, unilateral, and selective muscle weakness. A teacher policy trained with privileged simulation states is distilled into a student policy that generates bilateral assistive torques using only onboard sensor observations. We evaluate the policy’s robustness and generalizability across muscle strength profiles in simulation and validate its effectiveness in five healthy adults wearing a bilateral knee exoskeleton at four treadmill speeds.</p></article></section>
+
 <figure id="framework"><a href="framework-v8.pdf" target="_blank"><img src="framework-v8.png" loading="lazy" alt="Human motor control, teacher training in MuJoCo, student policy distillation and hardware deployment"></a>
 <figcaption>From musculoskeletal simulation to sensor-based knee assistance.</figcaption></figure>
-<section><div class="group"><h2>Walking With and Without Assistance</h2>
-<p class="intro">Each pair shows 14 seconds of treadmill walking at the same speed. The participant walks without the exoskeleton on the left and with knee assistance on the right.</p>
-<div class="grid pairs"><div><h3>1.5 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="1.5 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk15.jpg" src="media/walk15.mp4"></video></div><div><h3>2.1 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="2.1 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk21.jpg" src="media/walk21.mp4"></video></div><div><h3>2.5 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="2.5 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk25.jpg" src="media/walk25.mp4"></video></div></div></div></section>
-<section class="light"><div class="group"><h2>Hardware in Motion</h2><div class="grid details"><div><h3>Knee Actuator</h3><video aria-label="Knee Actuator" controls muted loop playsinline preload="none" poster="media/knee.jpg" src="media/knee.mp4"></video></div><div><h3>Foot Contact</h3><video aria-label="Foot Contact" controls muted loop playsinline preload="none" poster="media/foot.jpg" src="media/foot.mp4"></video></div><div><h3>Rear View</h3><video aria-label="Rear View" controls muted loop playsinline preload="none" poster="media/rear.jpg" src="media/rear.mp4"></video></div></div></div></section>
-<figure id="simulation"><h2>Simulation</h2><video id="overview" controls muted loop playsinline preload="metadata" poster="media/mild_013_1.5.jpg" src="media/overview.mp4" aria-label="Overview of nine simulated walking trials"></video>
-<figcaption>Walking with zero torque, a speed-specific teacher, and a shared student policy.</figcaption></figure>
-<section class="light" id="profiles"><div class="group"><h2>Disease-Inspired Simulations</h2>
 
-<div class="condition"><h3>Stroke-like Weakness</h3><div class="grid">
-<div><h4>1.5 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Stroke-like Weakness, target 1.5 km/h" poster="media/stroke_like_1.5.jpg" src="media/stroke_like_1.5.mp4"></video></div>
-<div><h4>2.16 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Stroke-like Weakness, target 2.16 km/h" poster="media/stroke_like_2.16.jpg" src="media/stroke_like_2.16.mp4"></video></div>
-<div><h4>2.5 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Stroke-like Weakness, target 2.5 km/h" poster="media/stroke_like_2.5.jpg" src="media/stroke_like_2.5.mp4"></video></div>
+<div id="simulation">
+<section id="profiles"><div class="group">
+<h2>Disease-Inspired Simulations</h2>
+<p class="intro">Each video compares zero torque (left), the teacher policy (center), and the shared student policy (right).<br>
+The student succeeds if walking stays stable for 12&nbsp;s and steady speed is within 0.10&nbsp;m/s of the target.</p>
+<div class="condition"><h3>Stroke-like Weakness</h3>
+<p class="intro">The left leg is weaker than the right, especially at the knee and ankle.</p>
+<div class="grid">
+<div><h4 class="speed">1.5 km/h <span>success</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Stroke-like Weakness, target 1.5 km/h" poster="media/stroke_like_1.5.jpg" src="media/stroke_like_1.5.mp4"></video></div>
+<div><h4 class="speed">2.16 km/h <span>success</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Stroke-like Weakness, target 2.16 km/h" poster="media/stroke_like_2.16.jpg" src="media/stroke_like_2.16.mp4"></video></div>
+<div><h4 class="speed">2.5 km/h <span>success</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Stroke-like Weakness, target 2.5 km/h" poster="media/stroke_like_2.5.jpg" src="media/stroke_like_2.5.mp4"></video></div>
 </div></div>
-<div class="condition"><h3>Knee Osteoarthritis-like Weakness</h3><div class="grid">
-<div><h4>1.5 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 1.5 km/h" poster="media/knee_oa_like_1.5.jpg" src="media/knee_oa_like_1.5.mp4"></video></div>
-<div><h4>2.16 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 2.16 km/h" poster="media/knee_oa_like_2.16.jpg" src="media/knee_oa_like_2.16.mp4"></video></div>
-<div><h4>2.5 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 2.5 km/h" poster="media/knee_oa_like_2.5.jpg" src="media/knee_oa_like_2.5.mp4"></video></div>
+<div class="condition"><h3>Knee Osteoarthritis-like Weakness</h3>
+<p class="intro">Weaker quadriceps in the left thigh make it harder to straighten the left knee.</p>
+<div class="grid">
+<div><h4 class="speed fail">1.5 km/h <span>fail</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 1.5 km/h" poster="media/knee_oa_like_1.5.jpg" src="media/knee_oa_like_1.5.mp4"></video></div>
+<div><h4 class="speed">2.16 km/h <span>success</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 2.16 km/h" poster="media/knee_oa_like_2.16.jpg" src="media/knee_oa_like_2.16.mp4"></video></div>
+<div><h4 class="speed">2.5 km/h <span>success</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 2.5 km/h" poster="media/knee_oa_like_2.5.jpg" src="media/knee_oa_like_2.5.mp4"></video></div>
 </div></div>
-<div class="condition"><h3>Sarcopenia-like Weakness</h3><div class="grid">
-<div><h4>1.5 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Sarcopenia-like Weakness, target 1.5 km/h" poster="media/sarcopenia_like_1.5.jpg" src="media/sarcopenia_like_1.5.mp4"></video></div>
-<div><h4>2.16 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Sarcopenia-like Weakness, target 2.16 km/h" poster="media/sarcopenia_like_2.16.jpg" src="media/sarcopenia_like_2.16.mp4"></video></div>
-<div><h4>2.5 km/h</h4><video controls muted loop playsinline preload="none" aria-label="Sarcopenia-like Weakness, target 2.5 km/h" poster="media/sarcopenia_like_2.5.jpg" src="media/sarcopenia_like_2.5.mp4"></video></div>
+<div class="condition"><h3>Sarcopenia-like Weakness</h3>
+<p class="intro">Both legs lose strength, especially in the muscles that straighten the knees.</p>
+<div class="grid">
+<div><h4 class="speed fail">1.5 km/h <span>fail</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Sarcopenia-like Weakness, target 1.5 km/h" poster="media/sarcopenia_like_1.5.jpg" src="media/sarcopenia_like_1.5.mp4"></video></div>
+<div><h4 class="speed">2.16 km/h <span>success</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Sarcopenia-like Weakness, target 2.16 km/h" poster="media/sarcopenia_like_2.16.jpg" src="media/sarcopenia_like_2.16.mp4"></video></div>
+<div><h4 class="speed">2.5 km/h <span>success</span></h4>
+<video controls muted loop playsinline preload="none" aria-label="Sarcopenia-like Weakness, target 2.5 km/h" poster="media/sarcopenia_like_2.5.jpg" src="media/sarcopenia_like_2.5.mp4"></video></div>
 </div></div>
 </div></section>
-<section><div class="group"><h2>Left-Leg Weakness</h2><div class="grid"><div><h3>1.5 km/h</h3><video aria-label="Left-Leg Weakness, 1.5 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_1.5.jpg" src="media/mild_013_1.5.mp4"></video></div>
-<div><h3>2.16 km/h</h3><video aria-label="Left-Leg Weakness, 2.16 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_2.16.jpg" src="media/mild_013_2.16.mp4"></video></div>
-<div><h3>2.5 km/h</h3><video aria-label="Left-Leg Weakness, 2.5 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_2.5.jpg" src="media/mild_013_2.5.mp4"></video></div>
-</div></div></section>
-<section><div class="group"><h2>Right-Leg Weakness</h2><div class="grid"><div><h3>1.5 km/h</h3><video aria-label="Right-Leg Weakness, 1.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_007_1.5.jpg" src="media/moderate_007_1.5.mp4"></video></div>
-<div><h3>2.16 km/h</h3><video aria-label="Right-Leg Weakness, 2.16 km/h" controls muted loop playsinline preload="none" poster="media/moderate_007_2.16.jpg" src="media/moderate_007_2.16.mp4"></video></div>
-<div><h3>2.5 km/h</h3><video aria-label="Right-Leg Weakness, 2.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_007_2.5.jpg" src="media/moderate_007_2.5.mp4"></video></div>
-</div></div></section>
-<section class="light"><div class="group"><h2>Bilateral Weakness</h2><div class="grid"><div><h3>1.5 km/h</h3><video aria-label="Bilateral Weakness, 1.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_008_1.5.jpg" src="media/moderate_008_1.5.mp4"></video></div>
-<div><h3>2.16 km/h</h3><video aria-label="Bilateral Weakness, 2.16 km/h" controls muted loop playsinline preload="none" poster="media/moderate_008_2.16.jpg" src="media/moderate_008_2.16.mp4"></video></div>
-<div><h3>2.5 km/h</h3><video aria-label="Bilateral Weakness, 2.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_008_2.5.jpg" src="media/moderate_008_2.5.mp4"></video></div>
-</div></div></section>
-<section><div class="group"><h2>Fixed-Camera Comparison at 2.5 km/h</h2><div style="margin:-12px 0 24px">Zero torque above and shared student below.</div><div class="grid wide"><div><h3>Right-Leg Weakness</h3><video aria-label="Fixed-Camera Comparison at 2.5 km/h, Right-Leg Weakness" controls muted loop playsinline preload="none" poster="media/moderate_007_fixed.jpg" src="media/moderate_007_fixed.mp4"></video></div>
-<div><h3>Bilateral Weakness</h3><video aria-label="Fixed-Camera Comparison at 2.5 km/h, Bilateral Weakness" controls muted loop playsinline preload="none" poster="media/moderate_008_fixed.jpg" src="media/moderate_008_fixed.mp4"></video></div>
-<div><h3>Left Quadriceps Focus</h3><video aria-label="Fixed-Camera Comparison at 2.5 km/h, Left Quadriceps Focus" controls muted loop playsinline preload="none" poster="media/mild_028_fixed.jpg" src="media/mild_028_fixed.mp4"></video></div>
-</div></div></section>
 
-</main><footer>Simulation videos show MuJoCo reruns of selected validation trials. The first zero-torque trial ends early and holds its final frame.<br>Page layout inspired by <a href="https://beyonddr.github.io/">BeyondDR</a>.</footer>
+<section class="light"><div class="group"><h2>Unilateral and Bilateral Weakness</h2>
+<div class="condition"><h3>Left-Leg Weakness</h3><div class="grid">
+<div><h4 class="speed">1.5 km/h <span>success</span></h4>
+<video aria-label="Left-Leg Weakness, 1.5 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_1.5.jpg" src="media/mild_013_1.5.mp4"></video></div>
+<div><h4 class="speed">2.16 km/h <span>success</span></h4>
+<video aria-label="Left-Leg Weakness, 2.16 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_2.16.jpg" src="media/mild_013_2.16.mp4"></video></div>
+<div><h4 class="speed">2.5 km/h <span>success</span></h4>
+<video aria-label="Left-Leg Weakness, 2.5 km/h" controls muted loop playsinline preload="none" poster="media/mild_013_2.5.jpg" src="media/mild_013_2.5.mp4"></video></div>
+</div></div>
+<div class="condition"><h3>Right-Leg Weakness</h3><div class="grid">
+<div><h4 class="speed">1.5 km/h <span>success</span></h4>
+<video aria-label="Right-Leg Weakness, 1.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_007_1.5.jpg" src="media/moderate_007_1.5.mp4"></video></div>
+<div><h4 class="speed">2.16 km/h <span>success</span></h4>
+<video aria-label="Right-Leg Weakness, 2.16 km/h" controls muted loop playsinline preload="none" poster="media/moderate_007_2.16.jpg" src="media/moderate_007_2.16.mp4"></video></div>
+<div><h4 class="speed">2.5 km/h <span>success</span></h4>
+<video aria-label="Right-Leg Weakness, 2.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_007_2.5.jpg" src="media/moderate_007_2.5.mp4"></video></div>
+</div></div>
+<div class="condition"><h3>Bilateral Weakness</h3><div class="grid">
+<div><h4 class="speed">1.5 km/h <span>success</span></h4>
+<video aria-label="Bilateral Weakness, 1.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_008_1.5.jpg" src="media/moderate_008_1.5.mp4"></video></div>
+<div><h4 class="speed">2.16 km/h <span>success</span></h4>
+<video aria-label="Bilateral Weakness, 2.16 km/h" controls muted loop playsinline preload="none" poster="media/moderate_008_2.16.jpg" src="media/moderate_008_2.16.mp4"></video></div>
+<div><h4 class="speed">2.5 km/h <span>success</span></h4>
+<video aria-label="Bilateral Weakness, 2.5 km/h" controls muted loop playsinline preload="none" poster="media/moderate_008_2.5.jpg" src="media/moderate_008_2.5.mp4"></video></div>
+</div></div>
+</div></section>
+
+<section id="distance"><div class="group"><h2>Walking Distance With and Without Exoskeleton Assistance</h2>
+<p class="intro">The model wears the exoskeleton in both trials. The top row shows zero torque, and the bottom row shows assistance from the shared student policy.</p>
+<div class="grid wide">
+<div><h3>Right-Leg Weakness</h3><h4 class="speed">2.5 km/h</h4>
+<video aria-label="Right-leg weakness at 2.5 km/h. Top, zero torque, fail. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/moderate_007_fixed.jpg" src="media/moderate_007_fixed.mp4"></video></div>
+<div><h3>Bilateral Weakness</h3><h4 class="speed">2.5 km/h</h4>
+<video aria-label="Bilateral weakness at 2.5 km/h. Top, zero torque, fail. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/moderate_008_fixed.jpg" src="media/moderate_008_fixed.mp4"></video></div>
+<div><h3>Left Quadriceps Focus</h3><h4 class="speed">2.5 km/h</h4>
+<video aria-label="Left quadriceps focus at 2.5 km/h. Top, zero torque, fail. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/mild_028_fixed.jpg" src="media/mild_028_fixed.mp4"></video></div>
+</div></div></section>
+</div>
+
+<section class="light"><div class="group"><h2>Walking With and Without Assistance</h2>
+<p class="intro">Each pair shows 14 seconds of treadmill walking at the same speed. The participant walks without the exoskeleton on the left and with knee assistance on the right.</p>
+<div class="grid pairs"><div><h3>1.5 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="1.5 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk15.jpg" src="media/walk15.mp4"></video></div><div><h3>2.1 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="2.1 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk21.jpg" src="media/walk21.mp4"></video></div><div><h3>2.5 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="2.5 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk25.jpg" src="media/walk25.mp4"></video></div></div></div></section>
+<section><div class="group"><h2>Hardware in Motion</h2><div class="grid details"><div><h3>Knee Actuator</h3><video aria-label="Knee Actuator" controls muted loop playsinline preload="none" poster="media/knee.jpg" src="media/knee.mp4"></video></div><div><h3>Foot Contact</h3><video aria-label="Foot Contact" controls muted loop playsinline preload="none" poster="media/foot.jpg" src="media/foot.mp4"></video></div><div><h3>Rear View</h3><video aria-label="Rear View" controls muted loop playsinline preload="none" poster="media/rear.jpg" src="media/rear.mp4"></video></div></div></div></section>
+
+</main><footer>Simulation videos show MuJoCo reruns of selected validation trials. Trials that end early hold their final frame.<br>Page layout inspired by <a href="https://beyonddr.github.io/">BeyondDR</a>.</footer>
 <a class="top" href="#top" aria-label="Back to top">↑</a>
 <script>
 const master=document.getElementById("master");
@@ -86,9 +156,9 @@ document.querySelectorAll(".chapters button").forEach(b=>b.onclick=()=>{
 const videos=document.querySelectorAll("video:not(#master)");
 const auto=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,intersectionRatio})=>{
- if(intersectionRatio<.18)target.pause();
+ if(intersectionRatio<.18&&!target.paused)target.pause();
  else if(auto&&intersectionRatio>=.45&&!target.dataset.manual)target.play().catch(()=>{});
 }),{threshold:[0,.18,.45]});
-videos.forEach(v=>{if(!auto){v.autoplay=false;v.pause()}v.onpointerdown=()=>v.dataset.manual="yes";observer.observe(v)});
+videos.forEach(v=>{v.onpointerdown=()=>v.dataset.manual="yes";observer.observe(v)});
 window.addEventListener("scroll",()=>document.querySelector(".top").style.display=scrollY>650?"block":"none",{passive:true});
 </script></body></html>
