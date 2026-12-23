@@ -38,7 +38,7 @@ figcaption{font-size:16px}h3{font-size:18px}
 .wide h3{margin-bottom:6px}
 @media(min-width:761px) and (max-width:960px){#distance .wide{grid-template-columns:1fr;max-width:540px;margin:auto;gap:28px}}
 @media(max-width:760px){.condition h3{font-size:21px}.condition + .condition{padding-top:26px;margin-top:32px}}
-#simulation video{aspect-ratio:1584/1280}video[src$="_fixed.mp4"]{aspect-ratio:1920/1320}
+#simulation video{aspect-ratio:1584/1344}#simulation video[src$="_fixed.mp4"],.wide video[src$="_fixed.mp4"]{aspect-ratio:1920/1568}
 </style></head>
 <body id="top"><header><h1>Learning-Based Adaptive Control of a Bilateral Knee Exoskeleton Under Varying Muscle-Strength Conditions</h1>
 <nav>
@@ -72,7 +72,7 @@ figcaption{font-size:16px}h3{font-size:18px}
 <h2>Disease-Inspired Simulations</h2>
 <p class="intro">The model walks without an exoskeleton on the left and with assistance from the teacher (center) or the shared student (right). Seventeen of the 18 unworn trials ran for 12 s. In the left-leg weakness trial (013) at 1.5 km/h, the feet collided at 4.625 s and the final pose is held. A full recording does not imply sustained walking. The outcome labels refer to the student.<br>
 The student succeeds if walking stays stable for 12&nbsp;s and steady speed is within 0.10&nbsp;m/s of the target.</p>
-<p class="intro">The plots compare left and right hip, knee and ankle angles over the latest complete stride on each side. Each stride spans 0–100% of the gait cycle. RMSE measures the difference between the two curves in degrees. Smaller values indicate closer symmetry.</p>
+<p class="intro">The dashed white line shows the reference angle and the teal line shows the simulated angle. Each plot reports the root mean square error (RMSE) in degrees over the last four seconds, or all available samples at the start. Lower values indicate closer tracking. For bilateral weakness, the plots show the side with the larger sum of muscle strength reductions. The 2.1 km/h label corresponds to the 2.16 km/h simulation command.</p>
 <div class="condition"><h3>Stroke-like Weakness</h3>
 <p class="intro">The left leg is weaker than the right, especially at the knee and ankle.</p>
 <div class="grid">
@@ -133,7 +133,7 @@ The student succeeds if walking stays stable for 12&nbsp;s and steady speed is w
 </div></section>
 
 <section id="distance"><div class="group"><h2>Walking Distance With and Without Exoskeleton Assistance</h2>
-<p class="intro">The top row shows the model without an exoskeleton. All three unworn trials ran for 12 s. The bottom row shows the model wearing the exoskeleton with assistance from the shared student policy.</p>
+<p class="intro">The top row shows the model without an exoskeleton. All three unworn trials ran for 12 s. The bottom row shows the model wearing the exoskeleton with assistance from the shared student policy. The plots below compare the unworn trial (left) with the assisted trial (right).</p>
 <div class="grid wide">
 <div><h3>Right-Leg Weakness</h3><h4 class="speed">2.5 km/h</h4>
 <video aria-label="Right-leg weakness at 2.5 km/h. Top, no exoskeleton, 12 seconds recorded. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/moderate_007_fixed.jpg" src="media/moderate_007_fixed.mp4"></video></div>
