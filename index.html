@@ -11,7 +11,7 @@ h1{font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing
 nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}nav a{color:white;background:#1e293b;padding:10px 20px;border-radius:99px;font-weight:600;display:flex;align-items:center;gap:8px;text-decoration:none;transition:.2s}nav a:hover{background:#2563eb;transform:translateY(-2px)}svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 video,img{width:100%;display:block}video{background:#142438;aspect-ratio:1584/1080;border-radius:12px;box-shadow:0 5px 14px #0f172a17}figure{padding:0 20px 4rem}figcaption{margin-top:1.25rem;font-size:18px;color:#475569}
 article{padding:0 20px}section{padding:3.5rem 1.5rem}.light,footer{background:#f8fafc}h2{font-size:2rem;line-height:1.25;letter-spacing:-.025em;margin:0 0 2rem;padding-bottom:1rem;position:relative;text-wrap:balance}h2:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:3px;border-radius:4px;background:#2563eb}
-p{font-size:18px;line-height:1.8;max-width:800px;margin:auto;text-align:left;color:#475569}#framework{padding-top:4rem}#framework img{max-width:900px;margin:auto}.group{max-width:1344px;margin:auto}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}h3{margin:0 0 1rem;font-size:20px;font-weight:600}.wide video{aspect-ratio:16/9}footer{padding:3rem 1.5rem;color:#64748b;font-size:14px}a{color:#2563eb}.top{display:none;position:fixed;right:20px;bottom:20px;background:#2563eb;color:white;border-radius:50%;width:44px;height:44px;text-decoration:none;font-size:25px;line-height:42px}
+p{font-size:18px;line-height:1.8;max-width:800px;margin:auto;text-align:justify;color:#475569}#framework{padding-top:4rem}#framework img{max-width:900px;margin:auto}.group{max-width:1344px;margin:auto}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}h3{margin:0 0 1rem;font-size:20px;font-weight:600}.wide video{aspect-ratio:16/9}footer{padding:3rem 1.5rem;color:#64748b;font-size:14px}a{color:#2563eb}.top{display:none;position:fixed;right:20px;bottom:20px;background:#2563eb;color:white;border-radius:50%;width:44px;height:44px;text-decoration:none;font-size:25px;line-height:42px}
 @media(max-width:760px){header{padding:3rem 1rem 2rem}nav{gap:7px}nav a{padding:8px 12px;font-size:14px}section{padding:2.4rem 1rem}figure{padding:0 12px 2.5rem}.grid{grid-template-columns:1fr;gap:28px}h2{font-size:1.6rem}p,figcaption{font-size:16px}article{padding:0}h3{font-size:18px}#framework{padding-top:2.5rem}}
 header{padding-top:3.6rem;padding-bottom:2.5rem}
 h1{font-size:clamp(1.85rem,3.5vw,2.7rem)}
@@ -24,7 +24,7 @@ figcaption{font-size:16px}h3{font-size:18px}
 .chapters button{background:none;border:0;color:#1958a0;font-family:inherit;font-weight:600;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;cursor:pointer;padding:6px 2px}
 .chapters button:hover{text-decoration:underline}
 @media(max-width:660px){.chapters{grid-template-columns:repeat(2,1fr);max-width:360px;gap:4px 8px}.chapters button{font-size:14px}}
-.intro{text-align:center;margin:0 auto 28px;font-size:16px}.pairs video{aspect-ratio:884/500}.labels{display:flex;justify-content:space-around;color:#475569;font-size:14px;margin-bottom:6px}.pairs h3{margin-bottom:4px}.details video{aspect-ratio:5/4;object-fit:contain}
+.intro{text-align:justify;margin:0 auto 28px;font-size:16px}.pairs video{aspect-ratio:884/500}.labels{display:flex;justify-content:space-around;color:#475569;font-size:14px;margin-bottom:6px}.pairs h3{margin-bottom:4px}.details video{aspect-ratio:5/4;object-fit:contain}
 
 .condition{margin-top:32px}
 .condition + .condition{margin-top:40px;border-top:1px solid #dce4ee;padding-top:32px}
@@ -39,6 +39,7 @@ figcaption{font-size:16px}h3{font-size:18px}
 @media(min-width:761px) and (max-width:960px){#distance .wide{grid-template-columns:1fr;max-width:540px;margin:auto;gap:28px}}
 @media(max-width:760px){.condition h3{font-size:21px}.condition + .condition{padding-top:26px;margin-top:32px}}
 #simulation video{aspect-ratio:1584/1344}#simulation video[src$="_fixed.mp4"],.wide video[src$="_fixed.mp4"]{aspect-ratio:1920/1568}
+footer div,figcaption{max-width:800px;margin-inline:auto;text-align:justify}
 </style></head>
 <body id="top"><header><h1>Learning-Based Adaptive Control of a Bilateral Knee Exoskeleton Under Varying Muscle-Strength Conditions</h1>
 <nav>
@@ -150,7 +151,7 @@ The student succeeds if walking stays stable for 12&nbsp;s and steady speed is w
 <p class="intro">Each pair shows 14 seconds of treadmill walking at the same speed. The participant walks without the exoskeleton on the left and with knee assistance on the right.</p>
 <div class="grid pairs"><div><h3>1.5 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="1.5 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk15.jpg" src="media/walk15.mp4"></video></div><div><h3>2.1 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="2.1 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk21.jpg" src="media/walk21.mp4"></video></div><div><h3>2.5 km/h</h3><div class="labels"><span>Unworn</span><span>Assisted</span></div><video aria-label="2.5 km/h, unworn on the left and assisted on the right" controls muted loop playsinline preload="none" poster="media/walk25.jpg" src="media/walk25.mp4"></video></div></div></div></section>
 <section><div class="group"><h2>Hardware in Motion</h2><div class="grid details"><div><h3>Knee Actuator</h3><video aria-label="Knee Actuator" controls muted loop playsinline preload="none" poster="media/knee.jpg" src="media/knee.mp4"></video></div><div><h3>Foot Contact</h3><video aria-label="Foot Contact" controls muted loop playsinline preload="none" poster="media/foot.jpg" src="media/foot.mp4"></video></div><div><h3>Rear View</h3><video aria-label="Rear View" controls muted loop playsinline preload="none" poster="media/rear.jpg" src="media/rear.mp4"></video></div></div></div></section>
-</main><footer>Simulation videos show MuJoCo reruns of selected validation trials. Trials that end early hold their final frame.<br>Page layout inspired by <a href="https://beyonddr.github.io/">BeyondDR</a>.</footer>
+</main><footer><div>These videos show playback of the simulation experiments. If a trial ends early, the video holds on the final frame.</div></footer>
 <a class="top" href="#top" aria-label="Back to top">↑</a>
 <script>
 const master=document.getElementById("master");
