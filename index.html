@@ -38,6 +38,7 @@ figcaption{font-size:16px}h3{font-size:18px}
 .wide h3{margin-bottom:6px}
 @media(min-width:761px) and (max-width:960px){#distance .wide{grid-template-columns:1fr;max-width:540px;margin:auto;gap:28px}}
 @media(max-width:760px){.condition h3{font-size:21px}.condition + .condition{padding-top:26px;margin-top:32px}}
+#simulation video{aspect-ratio:1584/1280}video[src$="_fixed.mp4"]{aspect-ratio:1920/1320}
 </style></head>
 <body id="top"><header><h1>Learning-Based Adaptive Control of a Bilateral Knee Exoskeleton Under Varying Muscle-Strength Conditions</h1>
 <nav>
@@ -70,6 +71,7 @@ figcaption{font-size:16px}h3{font-size:18px}
 <h2>Disease-Inspired Simulations</h2>
 <p class="intro">The model walks without an exoskeleton on the left and with assistance from the teacher (center) or the shared student (right). Each unassisted simulation stops after about 1.1 s because the model detects self-collision. The final pose remains on screen. The outcome labels refer to the student.<br>
 The student succeeds if walking stays stable for 12&nbsp;s and steady speed is within 0.10&nbsp;m/s of the target.</p>
+<p class="intro">The plots compare left and right hip, knee and ankle angles over the latest complete stride on each side. Each stride spans 0–100% of the gait cycle. RMSE measures the difference between the two curves in degrees. Smaller values indicate closer symmetry.</p>
 <div class="condition"><h3>Stroke-like Weakness</h3>
 <p class="intro">The left leg is weaker than the right, especially at the knee and ankle.</p>
 <div class="grid">
@@ -81,9 +83,9 @@ The student succeeds if walking stays stable for 12&nbsp;s and steady speed is w
 <video controls muted loop playsinline preload="none" aria-label="Stroke-like Weakness, target 2.5 km/h" poster="media/stroke_like_2.5.jpg" src="media/stroke_like_2.5.mp4"></video></div>
 </div></div>
 <div class="condition"><h3>Knee Osteoarthritis-like Weakness</h3>
-<p class="intro">Weaker quadriceps in the left thigh make it harder to straighten the left knee.</p>
+<p class="intro">Case 028 has reduced left quadriceps strength. Both assisted policies completed all three trials.</p>
 <div class="grid">
-<div><h4 class="speed fail">1.5 km/h <span>fail</span></h4>
+<div><h4 class="speed">1.5 km/h <span>success</span></h4>
 <video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 1.5 km/h" poster="media/knee_oa_like_1.5.jpg" src="media/knee_oa_like_1.5.mp4"></video></div>
 <div><h4 class="speed">2.1 km/h <span>success</span></h4>
 <video controls muted loop playsinline preload="none" aria-label="Knee Osteoarthritis-like Weakness, target 2.1 km/h" poster="media/knee_oa_like_2.1.jpg" src="media/knee_oa_like_2.1.mp4"></video></div>
