@@ -68,7 +68,7 @@ figcaption{font-size:16px}h3{font-size:18px}
 <div id="simulation">
 <section id="profiles"><div class="group">
 <h2>Disease-Inspired Simulations</h2>
-<p class="intro">Each video compares zero torque (left), the teacher policy (center), and the shared student policy (right).<br>
+<p class="intro">The model walks without an exoskeleton on the left and with assistance from the teacher (center) or the shared student (right). Each unassisted simulation stops after about 1.1 s because the model detects self-collision. The final pose remains on screen. The outcome labels refer to the student.<br>
 The student succeeds if walking stays stable for 12&nbsp;s and steady speed is within 0.10&nbsp;m/s of the target.</p>
 <div class="condition"><h3>Stroke-like Weakness</h3>
 <p class="intro">The left leg is weaker than the right, especially at the knee and ankle.</p>
@@ -130,14 +130,14 @@ The student succeeds if walking stays stable for 12&nbsp;s and steady speed is w
 </div></section>
 
 <section id="distance"><div class="group"><h2>Walking Distance With and Without Exoskeleton Assistance</h2>
-<p class="intro">The model wears the exoskeleton in both trials. The top row shows zero torque, and the bottom row shows assistance from the shared student policy.</p>
+<p class="intro">The top row shows the model without an exoskeleton. Self-collision ends the trial after about 1.1 s. The bottom row shows the model wearing the exoskeleton with assistance from the shared student policy.</p>
 <div class="grid wide">
 <div><h3>Right-Leg Weakness</h3><h4 class="speed">2.5 km/h</h4>
-<video aria-label="Right-leg weakness at 2.5 km/h. Top, zero torque, fail. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/moderate_007_fixed.jpg" src="media/moderate_007_fixed.mp4"></video></div>
+<video aria-label="Right-leg weakness at 2.5 km/h. Top, no exoskeleton, stopped after self-collision. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/moderate_007_fixed.jpg" src="media/moderate_007_fixed.mp4"></video></div>
 <div><h3>Bilateral Weakness</h3><h4 class="speed">2.5 km/h</h4>
-<video aria-label="Bilateral weakness at 2.5 km/h. Top, zero torque, fail. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/moderate_008_fixed.jpg" src="media/moderate_008_fixed.mp4"></video></div>
+<video aria-label="Bilateral weakness at 2.5 km/h. Top, no exoskeleton, stopped after self-collision. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/moderate_008_fixed.jpg" src="media/moderate_008_fixed.mp4"></video></div>
 <div><h3>Left Quadriceps Focus</h3><h4 class="speed">2.5 km/h</h4>
-<video aria-label="Left quadriceps focus at 2.5 km/h. Top, zero torque, fail. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/mild_028_fixed.jpg" src="media/mild_028_fixed.mp4"></video></div>
+<video aria-label="Left quadriceps focus at 2.5 km/h. Top, no exoskeleton, stopped after self-collision. Bottom, active assistance, success." controls muted loop playsinline preload="none" poster="media/mild_028_fixed.jpg" src="media/mild_028_fixed.mp4"></video></div>
 </div></div></section>
 </div>
 
