@@ -19,7 +19,7 @@ h1{font-size:clamp(1.85rem,3.5vw,2.7rem)}
 section{padding-block:2.8rem}#framework{max-width:1060px;padding-block:3rem}#framework img{max-width:100%}
 figcaption{font-size:16px}h3{font-size:18px}
 @media(max-width:760px){.grid{max-width:460px;margin:auto}header{padding:2rem 1rem}#framework{padding-block:2rem}}
-#master{max-width:800px;aspect-ratio:16/9;margin:auto}
+#master{max-width:800px;aspect-ratio:30/17;margin:auto}
 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;max-width:680px;margin:18px auto 0}
 .chapters button{background:none;border:0;color:#1958a0;font-family:inherit;font-weight:600;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;cursor:pointer;padding:6px 2px}
 .chapters button:hover{text-decoration:underline}
@@ -51,16 +51,16 @@ footer div,figcaption{max-width:800px;margin-inline:auto;text-align:justify}
 </nav></header>
 <main>
 <section id="experiments" style="padding-top:0"><div class="group"><h2>Walking Experiments</h2>
-<video id="master" controls playsinline preload="none" poster="media/experiment.jpg" src="media/experiment.mp4" aria-label="Knee exoskeleton setup and walking comparisons at four speeds, 1 minute 53 seconds"></video>
+<video id="master" controls playsinline preload="none" poster="media/experiment.jpg" src="media/experiment.mp4" aria-label="Knee exoskeleton framework, simulations and walking experiments, 2 minutes 50 seconds"></video>
 <div class="chapters" role="group" aria-label="Video chapters">
-<button type="button" data-time="7">0:07 &nbsp;Framework</button>
-<button type="button" data-time="32">0:32 &nbsp;Hardware</button>
-<button type="button" data-time="39">0:39 &nbsp;Sensors</button>
-<button type="button" data-time="47">0:47 &nbsp;Lab Setup</button>
-<button type="button" data-time="64">1:04 &nbsp;1.5 km/h</button>
-<button type="button" data-time="78">1:18 &nbsp;2.1 km/h</button>
-<button type="button" data-time="90">1:30 &nbsp;2.5 km/h</button>
-<button type="button" data-time="102">1:42 &nbsp;4.0 km/h</button>
+<button type="button" data-time="11">0:11 &nbsp;Framework</button>
+<button type="button" data-time="35">0:35 &nbsp;Hardware</button>
+<button type="button" data-time="43">0:43 &nbsp;Lab Setup</button>
+<button type="button" data-time="51">0:51 &nbsp;Sensors</button>
+<button type="button" data-time="65">1:05 &nbsp;Simulations</button>
+<button type="button" data-time="95">1:35 &nbsp;Gait &amp; Pressure</button>
+<button type="button" data-time="134">2:14 &nbsp;Four Speeds</button>
+<button type="button" data-time="158">2:38 &nbsp;Participants</button>
 </div></div></section>
 
 <section id="abstract" class="light"><article><h2>Abstract</h2><p>Variations in lower-limb muscle strength among individuals and between limbs complicate adaptive exoskeleton assistance. This study proposes a teacher–student reinforcement learning (RL) framework for exoskeleton control that generalizes across diverse muscle strength conditions without explicit muscle strength measurements during deployment. We first combine muscle-recruitment optimization with residual RL to simulate walking under varying muscle strength conditions without retraining the human motor-control policy. We then couple the musculoskeletal model with an exoskeleton and randomize the maximum isometric forces of selected muscles to simulate bilateral, unilateral, and selective muscle weakness. A teacher policy trained with privileged simulation states is distilled into a student policy that generates bilateral assistive torques using only onboard sensor observations. We evaluate the policy’s robustness and generalizability across muscle strength profiles in simulation and validate its effectiveness in five healthy adults wearing a bilateral knee exoskeleton at four treadmill speeds.</p></article></section>
